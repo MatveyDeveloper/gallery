@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Галерея бабушки Лени</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #121212;
+        color: #fff;
+        text-align: center;
+    }
+
+    h1 {
+        margin: 30px 0;
+        font-size: 2.5em;
+        color: #ffcc00;
+        text-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .gallery img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid #333;
+    }
+
+    .gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(255, 204, 0, 0.3);
+    }
+
+    /* Лайтбокс */
+    #lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    #lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 12px;
+        box-shadow: 0 0 30px rgba(255,204,0,0.3);
+    }
+
+    #lightbox span {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: #ffcc00;
+        font-size: 2em;
+        cursor: pointer;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Галерея бабушки Лени</h1>
+
+<div class="gallery">
+    <img src="photos/photo1.jpeg" alt="Фото 1">
+    <img src="photos/photo2.jpeg" alt="Фото 2">
+    <img src="photos/photo3.jpeg" alt="Фото 3">
+    <img src="photos/photo4.jpeg" alt="Фото 4">
+    <img src="photos/photo5.jpeg" alt="Фото 5">
+    <img src="photos/photo6.jpeg" alt="Фото 6">
+    <img src="photos/photo7.jpeg" alt="Фото 7">
+    <img src="photos/photo8.jpeg" alt="Фото 8">
+    <img src="photos/photo9.jpeg" alt="Фото 9">
+</div>
+
+<div id="lightbox">
+    <span onclick="closeLightbox()">×</span>
+    <img id="lightbox-img" src="" alt="Фото">
+</div>
+
+<script>
+const images = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+
+function closeLightbox() {
+    lightbox.style.display = 'none';
+    lightboxImg.src = '';
+}
+</script>
+
+</body>
+</html>
